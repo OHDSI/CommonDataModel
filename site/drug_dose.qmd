@@ -12,7 +12,7 @@ These are high-level examples meant to demonstrate how one might use the DRUG_ST
 **Example**: Acetaminophen (Paracetamol) 500 mg, 20 tablets.<br>
 **DRUG_STRENGTH** The denominator_unit is empty<br>
 **DRUG_EXPOSURE** The quantity refers to number of pieces, e.g. tablets.<br>
-*In the example*: 20
+*In the example*: 20<br>
 `Ingredient dose= quantity x amount_value [amount_unit_concept_id]`<br>
 Acetaminophen dose = 20 x 500mg = 10,000mg<br>
 Daily dose = Acetaminophen dose/drug duration
@@ -25,10 +25,10 @@ Daily dose = Acetaminophen dose/drug duration
 Daily dose = Ingredient dose/drug duration
 
 **3. Quantified Drugs which are formulated as a concentration**<br><br/>
-**Example**: The Clinical Drug is Acetaminophen 250 mg/mL in a 5mL oral suspension. The Quantified Clinical Drug would have 1250 mg / 5 ml in the DRUG_STRENGTH table. Two suspensions are dispensed.<br>
+**Example**: The Clinical Drug is Acetaminophen 250 mg/mL in a 5mL oral suspension. The Quantified Clinical Drug would have 1250 mg / 5 ml (250 mg/mL x 5 mL) in the DRUG_STRENGTH table. Two suspensions are dispensed.<br>
 **DRUG_STRENGTH** The denominator_unit is either mg or mL. The denominator_value might be different from 1.<br>
 **DRUG_EXPOSURE** The quantity refers to a fraction or multiple of the pack.<br>
-*In the example*: 2
+*In the example*: 2<br>
 `Ingredient dose= quantity x numerator_value [numerator_unit_concept_id]`<br>
 Acetaminophen dose = 2 x 1250mg = 2500mg<br>
 Daily dose = Acetaminophen dose/drug duration
@@ -38,11 +38,11 @@ Daily dose = Acetaminophen dose/drug duration
 **DRUG_STRENGTH** The denominator_unit is either mg or mL.<br>
 **Example**: Benzyl Alcohol in mL and Pramoxine hydrochloride in mg<br>
 **DRUG_EXPOSURE** The quantity refers to mL or g.<br>
-**Example**: 1.25 x 30 *(conversion factor oz -> mL)* = 37<br>
+**Example**: 1.25 x 30 *(conversion factor oz -> mL)* = 37.5<br>
 `Ingredient dose= quantity x numerator_value [numerator_unit_concept_id]`<br>
-Benzyl Alcohol dose = 37 x 0.1mL = 3.7mL<br>
+Benzyl Alcohol dose = 37.5 x 0.1mL = 3.75mL<br>
 Daily dose = Benzyl Alcohol dose/drug duration<br>
-Pramoxine hydrochloride dose = 37 x 0.01mg x 1000 = 370mg<br>
+Pramoxine hydrochloride dose = 37.5 x 0.01mg x 1000 = 375mg<br>
 Daily dose = Pramoxine hydrochloride dose/drug duration<br><br/>
 **Note**: The analytical side should check the denominator in the DRUG_STRENGTH table. As mg is used for the second ingredient the factor 1000 will be applied to convert between g and mg.
 
