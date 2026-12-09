@@ -15,11 +15,15 @@ dateLiteral <- function(date) {
   paste0("CAST('", format(date, "%Y%m%d"), "' AS DATE)")
 }
 
+# The DRUG_EXPOSURE table is the same in the supported CDM versions, so the
+# scenarios run on the latest version only
+latestCdmVersion <- tail(listSupportedVersions(), 1)
+
 # Create an empty CDM in a new SQLite database and load one ingredient, one
 # drug mapped to it and the drug exposures. `exposures` is a data frame with
 # columns `person_id`, `start_day` and `end_day` (inclusive, see scenarioDay).
 # Returns the connection details of the database.
-createDrugEraTestCdm <- function(cdmVersion, exposures, envir = parent.frame()) {
+createDrugEraTestCdm <- function(exposures, cdmVersion = latestCdmVersion, envir = parent.frame()) {
   dbFile <- withr::local_tempfile(fileext = ".sqlite", .local_envir = envir)
   connectionDetails <- DatabaseConnector::createConnectionDetails(dbms = "sqlite", server = dbFile)
 
@@ -80,18 +84,13 @@ getDrugEras <- function(connectionDetails) {
 }
 
 for (cdmVersion in listSupportedVersions()) {
-  test_that(paste("buildDrugEra collapses overlapping and nearby exposures, CDM", cdmVersion), {
-    # day:        1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20
-    # exposure 1: |-----------|
-    # exposure 2:       |-----------|
-    # exposure 3:                               |-----|
-    # exposure 4:                                              |-----------|
+  test_that(paste("buildDrugEra builds an era from a single exposure, CDM", cdmVersion), {
     exposures <- data.frame(
       person_id = 1,
-      start_day = c(1, 3, 11, 16),
-      end_day = c(5, 7, 13, 20)
+      start_day = 1,
+      end_day = 5
     )
-    connectionDetails <- createDrugEraTestCdm(cdmVersion, exposures)
+    connectionDetails <- createDrugEraTestCdm(exposures, cdmVersion = cdmVersion)
 
     buildDrugEra(connectionDetails, cdmDatabaseSchema = "main")
     eras <- getDrugEras(connectionDetails)
@@ -100,45 +99,151 @@ for (cdmVersion in listSupportedVersions()) {
     expect_equal(eras$personId, 1)
     expect_equal(eras$drugConceptId, 1)
     expect_equal(eras$drugEraStartDate, scenarioDay(1))
-    expect_equal(eras$drugEraEndDate, scenarioDay(20))
-    expect_equal(eras$drugExposureCount, 4)
-  })
-
-  test_that(paste("buildDrugEra joins consecutive exposures, CDM", cdmVersion), {
-    # day:        1  2  3  4  5  6  7  8  9 10
-    # exposure 1: |-----------|
-    # exposure 2:                |-----------|
-    exposures <- data.frame(
-      person_id = 1,
-      start_day = c(1, 6),
-      end_day = c(5, 10)
-    )
-    connectionDetails <- createDrugEraTestCdm(cdmVersion, exposures)
-
-    buildDrugEra(connectionDetails, cdmDatabaseSchema = "main")
-    eras <- getDrugEras(connectionDetails)
-
-    expect_equal(nrow(eras), 1)
-    expect_equal(eras$drugEraStartDate, scenarioDay(1))
-    expect_equal(eras$drugEraEndDate, scenarioDay(10))
-    expect_equal(eras$drugExposureCount, 2)
-  })
-
-  test_that(paste("buildDrugEra starts a new era after more than 30 days, CDM", cdmVersion), {
-    exposures <- data.frame(
-      person_id = c(1, 1, 2),
-      start_day = c(1, 40, 1),
-      end_day = c(5, 45, 1)
-    )
-    connectionDetails <- createDrugEraTestCdm(cdmVersion, exposures)
-
-    buildDrugEra(connectionDetails, cdmDatabaseSchema = "main")
-    eras <- getDrugEras(connectionDetails)
-
-    expect_equal(nrow(eras), 3)
-    expect_equal(eras$personId, c(1, 1, 2))
-    expect_equal(eras$drugEraStartDate, scenarioDay(c(1, 40, 1)))
-    expect_equal(eras$drugEraEndDate, scenarioDay(c(5, 45, 1)))
-    expect_equal(eras$drugExposureCount, c(1, 1, 1))
+    expect_equal(eras$drugEraEndDate, scenarioDay(5))
+    expect_equal(eras$drugExposureCount, 1)
   })
 }
+
+test_that("buildDrugEra collapses overlapping exposures", {
+  # day:        1  2  3  4  5  6  7
+  # exposure 1: |-----------|
+  # exposure 2:       |-----------|
+  exposures <- data.frame(
+    person_id = 1,
+    start_day = c(1, 3),
+    end_day = c(5, 7)
+  )
+  connectionDetails <- createDrugEraTestCdm(exposures)
+
+  buildDrugEra(connectionDetails, cdmDatabaseSchema = "main")
+  eras <- getDrugEras(connectionDetails)
+
+  expect_equal(nrow(eras), 1)
+  expect_equal(eras$personId, 1)
+  expect_equal(eras$drugConceptId, 1)
+  expect_equal(eras$drugEraStartDate, scenarioDay(1))
+  expect_equal(eras$drugEraEndDate, scenarioDay(7))
+  expect_equal(eras$drugExposureCount, 2)
+})
+
+test_that("buildDrugEra collapses overlapping and nearby exposures", {
+  # day:        1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20
+  # exposure 1: |-----------|
+  # exposure 2:       |-----------|
+  # exposure 3:                               |-----|
+  # exposure 4:                                              |-----------|
+  exposures <- data.frame(
+    person_id = 1,
+    start_day = c(1, 3, 11, 16),
+    end_day = c(5, 7, 13, 20)
+  )
+  connectionDetails <- createDrugEraTestCdm(exposures)
+
+  buildDrugEra(connectionDetails, cdmDatabaseSchema = "main")
+  eras <- getDrugEras(connectionDetails)
+
+  expect_equal(nrow(eras), 1)
+  expect_equal(eras$personId, 1)
+  expect_equal(eras$drugConceptId, 1)
+  expect_equal(eras$drugEraStartDate, scenarioDay(1))
+  expect_equal(eras$drugEraEndDate, scenarioDay(20))
+  expect_equal(eras$drugExposureCount, 4)
+})
+
+test_that("buildDrugEra joins consecutive exposures", {
+  # day:        1  2  3  4  5  6  7  8  9 10
+  # exposure 1: |-----------|
+  # exposure 2:                |-----------|
+  exposures <- data.frame(
+    person_id = 1,
+    start_day = c(1, 6),
+    end_day = c(5, 10)
+  )
+  connectionDetails <- createDrugEraTestCdm(exposures)
+
+  buildDrugEra(connectionDetails, cdmDatabaseSchema = "main")
+  eras <- getDrugEras(connectionDetails)
+
+  expect_equal(nrow(eras), 1)
+  expect_equal(eras$drugEraStartDate, scenarioDay(1))
+  expect_equal(eras$drugEraEndDate, scenarioDay(10))
+  expect_equal(eras$drugExposureCount, 2)
+})
+
+test_that("buildDrugEra starts a new era after more than 30 days", {
+  # day:        1  2  3  4  5  ... 40 41 42 43 44 45
+  # exposure 1: |-----------|  ...
+  # exposure 2:                ... |---------------|
+  exposures <- data.frame(
+    person_id = 1,
+    start_day = c(1, 40),
+    end_day = c(5, 45)
+  )
+  connectionDetails <- createDrugEraTestCdm(exposures)
+
+  buildDrugEra(connectionDetails, cdmDatabaseSchema = "main")
+  eras <- getDrugEras(connectionDetails)
+
+  expect_equal(nrow(eras), 2)
+  expect_equal(eras$personId, c(1, 1))
+  expect_equal(eras$drugEraStartDate, scenarioDay(c(1, 40)))
+  expect_equal(eras$drugEraEndDate, scenarioDay(c(5, 45)))
+  expect_equal(eras$drugExposureCount, c(1, 1))
+})
+
+test_that("buildDrugEra keeps the exposures of different persons apart", {
+  # day:        1  2  3  4  5  6  7
+  # person 1:   |-----------|
+  # person 2:         |-----------|
+  exposures <- data.frame(
+    person_id = c(1, 2),
+    start_day = c(1, 3),
+    end_day = c(5, 7)
+  )
+  connectionDetails <- createDrugEraTestCdm(exposures)
+
+  buildDrugEra(connectionDetails, cdmDatabaseSchema = "main")
+  eras <- getDrugEras(connectionDetails)
+
+  expect_equal(nrow(eras), 2)
+  expect_equal(eras$personId, c(1, 2))
+  expect_equal(eras$drugEraStartDate, scenarioDay(c(1, 3)))
+  expect_equal(eras$drugEraEndDate, scenarioDay(c(5, 7)))
+  expect_equal(eras$drugExposureCount, c(1, 1))
+})
+
+test_that("buildDrugEra warns when DRUG_ERA already has rows", {
+  exposures <- data.frame(
+    person_id = 1,
+    start_day = 1,
+    end_day = 5
+  )
+  connectionDetails <- createDrugEraTestCdm(exposures)
+
+  expect_no_warning(buildDrugEra(connectionDetails, cdmDatabaseSchema = "main"))
+  expect_warning(
+    buildDrugEra(connectionDetails, cdmDatabaseSchema = "main"),
+    "already has rows"
+  )
+  eras <- getDrugEras(connectionDetails)
+
+  # the second run adds its eras to the ones from the first run
+  expect_equal(nrow(eras), 2)
+})
+
+test_that("buildDrugEra empties DRUG_ERA first when truncate = TRUE", {
+  exposures <- data.frame(
+    person_id = 1,
+    start_day = 1,
+    end_day = 5
+  )
+  connectionDetails <- createDrugEraTestCdm(exposures)
+
+  buildDrugEra(connectionDetails, cdmDatabaseSchema = "main")
+  expect_no_warning(buildDrugEra(connectionDetails, cdmDatabaseSchema = "main", truncate = TRUE))
+  eras <- getDrugEras(connectionDetails)
+
+  expect_equal(nrow(eras), 1)
+  expect_equal(eras$drugEraStartDate, scenarioDay(1))
+  expect_equal(eras$drugEraEndDate, scenarioDay(5))
+})
