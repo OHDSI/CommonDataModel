@@ -11,27 +11,27 @@ These sql scripts have been fully tested on Oracle, Sql Server, and Postgresql a
 
 ## Using the DDLs without R
 
-If you do not use R, you can still instantiate the CDM from the SQL files under [`inst/ddl`](https://github.com/OHDSI/CommonDataModel/tree/main/inst/ddl).
+You do not need R to create the tables. The SQL files under [`inst/ddl`](https://github.com/OHDSI/CommonDataModel/tree/main/inst/ddl) are enough.
 
 ### What `@cdmDatabaseSchema` means
 
-The shipped scripts contain SqlRender tokens such as `@cdmDatabaseSchema.person`. SqlRender (used by the CDM R package) replaces `@cdmDatabaseSchema` with your schema name before execution.
+The scripts include SqlRender tokens such as `@cdmDatabaseSchema.person`. When you use the R package, SqlRender replaces `@cdmDatabaseSchema` with your schema name.
 
-For a database without schemas, or when you want unqualified table names, remove the token including the trailing dot:
+If you are not using schemas (or want bare table names), strip the token and the trailing dot:
 
 ```bash
 sed -e 's/@cdmDatabaseSchema\.//g' OMOPCDM_*_ddl.sql > cdm_ddl.sql
 ```
 
-For PostgreSQL / SQL Server style schemas, replace the token with your schema name instead of deleting it, for example `ohdsi.`.
+On PostgreSQL / SQL Server, replace the token with your schema name instead, for example `ohdsi.`.
 
 ### SQLite (sqlite3 CLI)
 
-SQLite DDL files live under `inst/ddl/<version>/sqlite/`, for example [`inst/ddl/5.4/sqlite`](https://github.com/OHDSI/CommonDataModel/tree/main/inst/ddl/5.4/sqlite).
+SQLite files are under `inst/ddl/<version>/sqlite/`, for example [`inst/ddl/5.4/sqlite`](https://github.com/OHDSI/CommonDataModel/tree/main/inst/ddl/5.4/sqlite).
 
-**Important SQLite limitation:** the `*_primary_keys.sql` and `*_constraints.sql` files use `ALTER TABLE ... ADD CONSTRAINT`. SQLite does not accept those statements the same way as other databases, so do **not** run them with `sqlite3` as-is.
+The `*_primary_keys.sql` and `*_constraints.sql` files use `ALTER TABLE ... ADD CONSTRAINT`. That does not work the same way in SQLite, so do **not** run them with `sqlite3` as-is.
 
-Recommended steps for an empty SQLite CDM:
+For an empty SQLite CDM:
 
 1. Copy the four SQLite files for your CDM version into a working directory.
 2. Strip `@cdmDatabaseSchema.` from every file (see above).
@@ -42,12 +42,12 @@ sqlite3 cdm.db < OMOPCDM_sqlite_5.4_ddl.sql
 sqlite3 cdm.db < OMOPCDM_sqlite_5.4_indices.sql
 ```
 
-A helper script that copies the files, strips the SqlRender tokens, and builds `cdm.db` is available at [`extras/sqlite/prepare-sqlite-ddl.sh`](https://github.com/OHDSI/CommonDataModel/blob/main/extras/sqlite/prepare-sqlite-ddl.sh):
+Or use the helper at [`extras/sqlite/prepare-sqlite-ddl.sh`](https://github.com/OHDSI/CommonDataModel/blob/main/extras/sqlite/prepare-sqlite-ddl.sh), which copies the files, strips the tokens, and builds `cdm.db`:
 
 ```bash
 # from a clone of this repository
 extras/sqlite/prepare-sqlite-ddl.sh --version 5.4
 ```
 
-Optional: pass `--inline-pk` to rewrite `CREATE TABLE` statements so primary keys from `*_primary_keys.sql` are declared inline. Foreign keys are intentionally not inlined by that script because the shipped SQLite primary-key list is incomplete for some vocabulary / results tables, which leads to SQLite `foreign key mismatch` errors.
+Pass `--inline-pk` if you also want primary keys from `*_primary_keys.sql` written into the `CREATE TABLE` statements. The script does not inline foreign keys: the shipped SQLite PK list is incomplete for some vocabulary / results tables, and SQLite then fails with `foreign key mismatch`.
 

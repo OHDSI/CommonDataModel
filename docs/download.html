@@ -541,19 +541,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>These sql scripts have been fully tested on Oracle, Sql Server, and Postgresql and the rest are generated using the <a href="https://ohdsi.github.io/SqlRender/">SqlRender package</a>. If run into any problems please let us know by creating an issue on our github.</p>
 <section id="using-the-ddls-without-r" class="level2">
 <h2 class="anchored" data-anchor-id="using-the-ddls-without-r">Using the DDLs without R</h2>
-<p>If you do not use R, you can still instantiate the CDM from the SQL files under <a href="https://github.com/OHDSI/CommonDataModel/tree/main/inst/ddl"><code>inst/ddl</code></a>.</p>
+<p>You do not need R to create the tables. The SQL files under <a href="https://github.com/OHDSI/CommonDataModel/tree/main/inst/ddl"><code>inst/ddl</code></a> are enough.</p>
 <section id="what-cdmdatabaseschema-means" class="level3">
 <h3 class="anchored" data-anchor-id="what-cdmdatabaseschema-means">What <code>@cdmDatabaseSchema</code> means</h3>
-<p>The shipped scripts contain SqlRender tokens such as <code>@cdmDatabaseSchema.person</code>. SqlRender (used by the CDM R package) replaces <code>@cdmDatabaseSchema</code> with your schema name before execution.</p>
-<p>For a database without schemas, or when you want unqualified table names, remove the token including the trailing dot:</p>
+<p>The scripts include SqlRender tokens such as <code>@cdmDatabaseSchema.person</code>. When you use the R package, SqlRender replaces <code>@cdmDatabaseSchema</code> with your schema name.</p>
+<p>If you are not using schemas (or want bare table names), strip the token and the trailing dot:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sed</span> <span class="at">-e</span> <span class="st">'s/@cdmDatabaseSchema\.//g'</span> OMOPCDM_<span class="pp">*</span>_ddl.sql <span class="op">&gt;</span> cdm_ddl.sql</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>For PostgreSQL / SQL Server style schemas, replace the token with your schema name instead of deleting it, for example <code>ohdsi.</code>.</p>
+<p>On PostgreSQL / SQL Server, replace the token with your schema name instead, for example <code>ohdsi.</code>.</p>
 </section>
 <section id="sqlite-sqlite3-cli" class="level3">
 <h3 class="anchored" data-anchor-id="sqlite-sqlite3-cli">SQLite (sqlite3 CLI)</h3>
-<p>SQLite DDL files live under <code>inst/ddl/&lt;version&gt;/sqlite/</code>, for example <a href="https://github.com/OHDSI/CommonDataModel/tree/main/inst/ddl/5.4/sqlite"><code>inst/ddl/5.4/sqlite</code></a>.</p>
-<p><strong>Important SQLite limitation:</strong> the <code>*_primary_keys.sql</code> and <code>*_constraints.sql</code> files use <code>ALTER TABLE ... ADD CONSTRAINT</code>. SQLite does not accept those statements the same way as other databases, so do <strong>not</strong> run them with <code>sqlite3</code> as-is.</p>
-<p>Recommended steps for an empty SQLite CDM:</p>
+<p>SQLite files are under <code>inst/ddl/&lt;version&gt;/sqlite/</code>, for example <a href="https://github.com/OHDSI/CommonDataModel/tree/main/inst/ddl/5.4/sqlite"><code>inst/ddl/5.4/sqlite</code></a>.</p>
+<p>The <code>*_primary_keys.sql</code> and <code>*_constraints.sql</code> files use <code>ALTER TABLE ... ADD CONSTRAINT</code>. That does not work the same way in SQLite, so do <strong>not</strong> run them with <code>sqlite3</code> as-is.</p>
+<p>For an empty SQLite CDM:</p>
 <ol type="1">
 <li>Copy the four SQLite files for your CDM version into a working directory.</li>
 <li>Strip <code>@cdmDatabaseSchema.</code> from every file (see above).</li>
@@ -561,10 +561,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sqlite3</span> cdm.db <span class="op">&lt;</span> OMOPCDM_sqlite_5.4_ddl.sql</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">sqlite3</span> cdm.db <span class="op">&lt;</span> OMOPCDM_sqlite_5.4_indices.sql</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>A helper script that copies the files, strips the SqlRender tokens, and builds <code>cdm.db</code> is available at <a href="https://github.com/OHDSI/CommonDataModel/blob/main/extras/sqlite/prepare-sqlite-ddl.sh"><code>extras/sqlite/prepare-sqlite-ddl.sh</code></a>:</p>
+<p>Or use the helper at <a href="https://github.com/OHDSI/CommonDataModel/blob/main/extras/sqlite/prepare-sqlite-ddl.sh"><code>extras/sqlite/prepare-sqlite-ddl.sh</code></a>, which copies the files, strips the tokens, and builds <code>cdm.db</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># from a clone of this repository</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">extras/sqlite/prepare-sqlite-ddl.sh</span> <span class="at">--version</span> 5.4</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Optional: pass <code>--inline-pk</code> to rewrite <code>CREATE TABLE</code> statements so primary keys from <code>*_primary_keys.sql</code> are declared inline. Foreign keys are intentionally not inlined by that script because the shipped SQLite primary-key list is incomplete for some vocabulary / results tables, which leads to SQLite <code>foreign key mismatch</code> errors.</p>
+<p>Pass <code>--inline-pk</code> if you also want primary keys from <code>*_primary_keys.sql</code> written into the <code>CREATE TABLE</code> statements. The script does not inline foreign keys: the shipped SQLite PK list is incomplete for some vocabulary / results tables, and SQLite then fails with <code>foreign key mismatch</code>.</p>
 
 
 </section>

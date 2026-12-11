@@ -1,41 +1,18 @@
 #!/usr/bin/env bash
 #
-# prepare-sqlite-ddl.sh
+# Prepare shipped OMOP CDM SQLite DDL files for the sqlite3 CLI (no R/SqlRender).
 #
-# Prepare the shipped OMOP CDM SQLite DDL files for use with the sqlite3 CLI
-# without R / SqlRender.
+# Copies inst/ddl/<version>/sqlite/, strips @cdmDatabaseSchema., optionally
+# inlines PRIMARY KEYs (--inline-pk), and builds an empty cdm.db.
 #
-# What this script does
-# ---------------------
-# 1. Copies the SQLite DDL bundle for a chosen CDM version into an output folder.
-# 2. Removes SqlRender schema tokens (`@cdmDatabaseSchema.`).
-# 3. Optionally inlines PRIMARY KEY definitions into CREATE TABLE statements.
-# 4. Optionally builds an empty `cdm.db` from the DDL + index scripts.
+# Do not run the shipped *_primary_keys.sql / *_constraints.sql as-is: SQLite
+# does not accept ALTER TABLE ... ADD CONSTRAINT the same way. Foreign keys are
+# not inlined here because the shipped PK list is incomplete for some tables
+# (SQLite foreign key mismatch).
 #
-# Why not run the shipped PK/FK scripts as-is?
-# --------------------------------------------
-# The `*_primary_keys.sql` and `*_constraints.sql` files use
-# `ALTER TABLE ... ADD CONSTRAINT`, which SQLite does not accept the same way
-# as PostgreSQL / SQL Server / Oracle. For a working empty SQLite CDM, run the
-# prepared `_ddl.sql` and `_indices.sql` files only.
-#
-# Foreign keys: the shipped SQLite primary-key list is incomplete for some
-# vocabulary / results tables. Inlining every FOREIGN KEY therefore produces
-# `foreign key mismatch` errors under SQLite. This script therefore does not
-# inline foreign keys by default.
-#
-# Usage
-# -----
-#   ./prepare-sqlite-ddl.sh [--version 5.4] [--repo-root PATH] [--output DIR]
-#                           [--inline-pk] [--no-db]
-#
-# Examples
-# --------
-#   # From the repository root (recommended):
+# Usage (from repo root):
 #   extras/sqlite/prepare-sqlite-ddl.sh --version 5.4
-#
-#   # Prepare files only, do not create cdm.db:
-#   extras/sqlite/prepare-sqlite-ddl.sh --version 5.5 --no-db
+#   extras/sqlite/prepare-sqlite-ddl.sh --version 5.5 --inline-pk --no-db
 #
 set -euo pipefail
 
@@ -46,7 +23,7 @@ BUILD_DB=1
 INLINE_PK=0
 
 usage() {
-  sed -n '3,40p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '3,16p' "$0" | sed 's/^# \{0,1\}//'
   exit "${1:-0}"
 }
 
