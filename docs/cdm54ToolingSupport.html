@@ -570,7 +570,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>General criteria: - <code>r emoji::emoji("heavy_check_mark")</code> if the field essential for OMOP CDM definition (Primary Key, Foreign Key) e.g.&nbsp;person_id not explicitly used, but essential. (if the PK is marked as False, it typically means the whole table is not used in the tool e.g.&nbsp;<code>_source_value</code> fields that are used for traceability in ETL) - <code>r emoji::emoji("exclamation")</code> if field is used by the tool, but not in a meaningful way. e.g.&nbsp;<code>provider_id</code> in Achilles only checked for a valid foreign key to the provider table.</p>
+<p>General criteria: - ✔️ if the field essential for OMOP CDM definition (Primary Key, Foreign Key) e.g.&nbsp;person_id not explicitly used, but essential. (if the PK is marked as False, it typically means the whole table is not used in the tool e.g.&nbsp;<code>_source_value</code> fields that are used for traceability in ETL) - ❗️ if field is used by the tool, but not in a meaningful way. e.g.&nbsp;<code>provider_id</code> in Achilles only checked for a valid foreign key to the provider table.</p>
 </section>
 </section>
 <section id="tooling-support-for-omop-fields" class="level1">
@@ -639,216 +639,216 @@ ul.task-list li input[type="checkbox"] {
 <td>PERSON</td>
 <td>person_id</td>
 <td style="text-align: center;">PK</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>PERSON</td>
 <td>gender_concept_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>PERSON</td>
 <td>year_of_birth</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>PERSON</td>
 <td>month_of_birth</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>PERSON</td>
 <td>day_of_birth</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>PERSON</td>
 <td>birth_datetime</td>
 <td style="text-align: center;">FC</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>PERSON</td>
 <td>race_concept_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>PERSON</td>
 <td>ethnicity_concept_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>PERSON</td>
 <td>location_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td>Achilles only does FK check</td>
 </tr>
 <tr class="even">
 <td>PERSON</td>
 <td>provider_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td>Achilles only does FK check</td>
 </tr>
 <tr class="odd">
 <td>PERSON</td>
 <td>care_site_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td>Achilles only does FK check</td>
 </tr>
 <tr class="even">
 <td>PERSON</td>
 <td>person_source_value</td>
 <td style="text-align: center;">SV</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>PERSON</td>
 <td>gender_source_value</td>
 <td style="text-align: center;">SV</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>PERSON</td>
 <td>gender_source_concept_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>PERSON</td>
 <td>race_source_value</td>
 <td style="text-align: center;">SV</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>PERSON</td>
 <td>race_source_concept_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>PERSON</td>
 <td>ethnicity_source_value</td>
 <td style="text-align: center;">SV</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>PERSON</td>
 <td>ethnicity_source_concept_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 </tbody>
@@ -888,60 +888,60 @@ ul.task-list li input[type="checkbox"] {
 <td>OBSERVATION_PERIOD</td>
 <td>observation_period_id</td>
 <td style="text-align: center;">PK</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>OBSERVATION_PERIOD</td>
 <td>person_id</td>
 <td style="text-align: center;">Pid</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>OBSERVATION_PERIOD</td>
 <td>observation_period_start_date</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>OBSERVATION_PERIOD</td>
 <td>observation_period_end_date</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>OBSERVATION_PERIOD</td>
 <td>period_type_concept_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 </tbody>
@@ -981,204 +981,204 @@ ul.task-list li input[type="checkbox"] {
 <td>VISIT_OCCURRENCE</td>
 <td>visit_occurrence_id</td>
 <td style="text-align: center;">PK</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>VISIT_OCCURRENCE</td>
 <td>person_id</td>
 <td style="text-align: center;">Pid</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>VISIT_OCCURRENCE</td>
 <td>visit_concept_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>VISIT_OCCURRENCE</td>
 <td>visit_source_concept_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>VISIT_OCCURRENCE</td>
 <td>visit_source_value</td>
 <td style="text-align: center;">SV</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>VISIT_OCCURRENCE</td>
 <td>visit_start_date</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
 <td>Achilles check 1900</td>
 </tr>
 <tr class="odd">
 <td>VISIT_OCCURRENCE</td>
 <td>visit_start_datetime</td>
 <td style="text-align: center;">FC</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>VISIT_OCCURRENCE</td>
 <td>visit_end_date</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">✔️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>VISIT_OCCURRENCE</td>
 <td>visit_end_datetime</td>
 <td style="text-align: center;">FC</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>VISIT_OCCURRENCE</td>
 <td>visit_type_concept_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>VISIT_OCCURRENCE</td>
 <td>provider_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td>Atlas uses provider.specialty_concept_id</td>
 </tr>
 <tr class="even">
 <td>VISIT_OCCURRENCE</td>
 <td>care_site_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td>Achilles only does FK check, Atlas uses care_site.place_of_service_concept_id</td>
 </tr>
 <tr class="odd">
 <td>VISIT_OCCURRENCE</td>
 <td>admitted_from_concept_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>VISIT_OCCURRENCE</td>
 <td>admitted_from_source_value</td>
 <td style="text-align: center;">SV</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td>Achilles check 1900</td>
 </tr>
 <tr class="odd">
 <td>VISIT_OCCURRENCE</td>
 <td>discharged_to_concept_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>VISIT_OCCURRENCE</td>
 <td>discharged_to_source_value</td>
 <td style="text-align: center;">SV</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td>Achilles check 1900</td>
 </tr>
 <tr class="odd">
 <td>VISIT_OCCURRENCE</td>
 <td>preceding_visit_occurrence_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 </tbody>
@@ -1218,156 +1218,156 @@ ul.task-list li input[type="checkbox"] {
 <td>EPISODE</td>
 <td>episode_id</td>
 <td style="text-align: center;">PK</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>EPISODE</td>
 <td>person_id</td>
 <td style="text-align: center;">Pid</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>EPISODE</td>
 <td>episode_concept_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>EPISODE</td>
 <td>episode_start_date</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>EPISODE</td>
 <td>episode_start_datetime</td>
 <td style="text-align: center;">FC</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>EPISODE</td>
 <td>episode_end_date</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>EPISODE</td>
 <td>episode_end_datetime</td>
 <td style="text-align: center;">FC</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>EPISODE</td>
 <td>episode_parent_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>EPISODE</td>
 <td>episode_number</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>EPISODE</td>
 <td>episode_object_concept_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>EPISODE</td>
 <td>episode_type_concept_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>EPISODE</td>
 <td>episode_source_value</td>
 <td style="text-align: center;">SV</td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>EPISODE</td>
 <td>episode_source_concept_id</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><code>r emoji::emoji("heavy_check_mark")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
-<td style="text-align: center;"><code>r emoji::emoji("exclamation")</code></td>
+<td style="text-align: center;">✔️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
+<td style="text-align: center;">❗️</td>
 <td></td>
 </tr>
 </tbody>
