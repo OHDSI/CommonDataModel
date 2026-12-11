@@ -37,6 +37,8 @@ Google BigQuery does not require manual optimization and/or sizing.  Google BigQ
 ### Microsoft Parallel Data Warehouse (PDW)
 ### SQLite
 
+SQLite DDL files are available under `inst/ddl/<version>/sqlite/`. Primary-key and foreign-key scripts that use `ALTER TABLE ... ADD CONSTRAINT` cannot be applied with the `sqlite3` CLI the same way as on other databases. For non-R instructions, including a helper script that strips `@cdmDatabaseSchema` tokens and builds an empty `cdm.db`, see the [Download](download.html#using-the-ddls-without-r) page and [`extras/sqlite/prepare-sqlite-ddl.sh`](https://github.com/OHDSI/CommonDataModel/blob/main/extras/sqlite/prepare-sqlite-ddl.sh).
+
 ### Databricks
 
 ## References

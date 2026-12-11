@@ -4,7 +4,9 @@
 
 If you are looking for the SQL DDLs and don't wish to generate them through R, they can be accessed [here](https://github.com/OHDSI/CommonDataModel/tree/main/inst/ddl/5.5).
 
-If you are looking for information on how to submit a bugfix, skip to the [next section](https://github.com/OHDSI/CommonDataModel#bug-fixesmodel-updates)
+For **SQLite / non-R** users: the scripts contain SqlRender tokens such as `@cdmDatabaseSchema`. See the [Download page](https://ohdsi.github.io/CommonDataModel/download.html#using-the-ddls-without-r) and the helper script [`extras/sqlite/prepare-sqlite-ddl.sh`](extras/sqlite/prepare-sqlite-ddl.sh) for how to strip those tokens and create an empty `cdm.db` with the `sqlite3` CLI. Do not run the shipped `*_primary_keys.sql` / `*_constraints.sql` files as-is on SQLite (`ALTER TABLE ... ADD CONSTRAINT` is not supported the same way as on other databases).
+
+If you are looking for information on how to submit a bug report, skip to the [next section](https://github.com/OHDSI/CommonDataModel#bug-fixesmodel-updates)
 
 ## Generating the DDLs
 

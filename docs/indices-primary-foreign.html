@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -43,9 +43,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
@@ -79,25 +79,15 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <!-- Google tag (gtag.js) -->
-
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-37JJNBGH0H"></script>
-
 <script>
-
   window.dataLayer = window.dataLayer || [];
-
   function gtag(){dataLayer.push(arguments);}
-
   gtag('js', new Date());
 
-
-
   gtag('config', 'G-37JJNBGH0H');
-
 </script>
-
 <link rel="shortcut icon" type="image/x-icon" href="man/favicon.ico">
-
 
 
 <link rel="stylesheet" href="man/style.css">
@@ -568,6 +558,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="sqlite" class="level3">
 <h3 class="anchored" data-anchor-id="sqlite">SQLite</h3>
+<p>SQLite DDL files are available under <code>inst/ddl/&lt;version&gt;/sqlite/</code>. Primary-key and foreign-key scripts that use <code>ALTER TABLE ... ADD CONSTRAINT</code> cannot be applied with the <code>sqlite3</code> CLI the same way as on other databases. For non-R instructions, including a helper script that strips <code>@cdmDatabaseSchema</code> tokens and builds an empty <code>cdm.db</code>, see the <a href="download.html#using-the-ddls-without-r">Download</a> page and <a href="https://github.com/OHDSI/CommonDataModel/blob/main/extras/sqlite/prepare-sqlite-ddl.sh"><code>extras/sqlite/prepare-sqlite-ddl.sh</code></a>.</p>
 </section>
 <section id="databricks" class="level3">
 <h3 class="anchored" data-anchor-id="databricks">Databricks</h3>
