@@ -37,6 +37,8 @@ Google BigQuery does not require manual optimization and/or sizing.  Google BigQ
 ### Microsoft Parallel Data Warehouse (PDW)
 ### SQLite
 
+SQLite cannot apply the shipped PK/FK scripts with `sqlite3` (`ALTER TABLE ... ADD CONSTRAINT`). For non-R setup, see the [Download](download.html#using-the-ddls-without-r) page and [`extras/sqlite/prepare-sqlite-ddl.sh`](https://github.com/OHDSI/CommonDataModel/blob/main/extras/sqlite/prepare-sqlite-ddl.sh).
+
 ### Databricks
 
 ## References

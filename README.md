@@ -4,6 +4,8 @@
 
 If you are looking for the SQL DDLs and don't wish to generate them through R, they can be accessed [here](https://github.com/OHDSI/CommonDataModel/tree/main/inst/ddl/5.5).
 
+Using the SQLite DDLs without R? The files contain SqlRender tokens like `@cdmDatabaseSchema`. See the [Download page](https://ohdsi.github.io/CommonDataModel/download.html#using-the-ddls-without-r) (and [`extras/sqlite/prepare-sqlite-ddl.sh`](extras/sqlite/prepare-sqlite-ddl.sh)) for how to strip them and build an empty `cdm.db`. Do not run the shipped PK/FK scripts as-is on SQLite.
+
 If you are looking for information on how to submit a bugfix, skip to the [next section](https://github.com/OHDSI/CommonDataModel#bug-fixesmodel-updates)
 
 ## Generating the DDLs
